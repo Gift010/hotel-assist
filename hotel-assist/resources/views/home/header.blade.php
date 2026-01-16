@@ -40,66 +40,34 @@
 
 
 
+
+
                                 @if (Route::has('login'))
+
                                     <nav class="flex items-center justify-end gap-4">
                                         @auth
-{{--                                            <a--}}
-{{--                                                href="{{ url('/dashboard') }}"--}}
-{{--                                                class="inline-block px-5 py-1.5 border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] rounded-sm text-sm leading-normal"--}}
-{{--                                            >--}}
-{{--                                                Dashboard--}}
-{{--                                            </a>--}}
-                                            <div class="relative" x-data="{ open: false }">
-                                                <!-- Username trigger -->
-                                                <button
-                                                    @click="open = !open"
-                                                    class="flex items-center text-sm font-medium text-gray-700 hover:text-gray-900 focus:outline-none"
-                                                >
-                                                    {{ Auth::user()->name }}
-                                                    <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                              d="M19 9l-7 7-7-7"/>
-                                                    </svg>
-                                                </button>
-
-                                                <!-- Dropdown -->
-                                                <div
-                                                    x-show="open"
-                                                    @click.away="open = false"
-                                                    x-transition
-                                                    class="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded-md shadow-lg z-50"
-                                                >
-                                                    <a
-                                                        href="{{ route('profile.edit') }}"
-                                                        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                                                    >
-                                                        Profile
-                                                    </a>
-
-                                                    <form method="POST" action="{{ route('logout') }}">
-                                                        @csrf
-                                                        <button
-                                                            type="submit"
-                                                            class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
-                                                        >
-                                                            Logout
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </div>
-
+                                            <a
+                                                href="{{ url('/dashboard') }}"
+                                                class="inline-block px-5 py-1.5 border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] rounded-sm text-sm leading-normal"
+                                            >
+                                                Dashboard
+                                            </a>
                                         @else
                                             <li class="nav-item">
+
                                                 <a class="btn btn-success" href="{{url('login')}}">Login</a>
                                             </li>
 
                                             @if (Route::has('register'))
+                                                <li style="padding-right: 10px"  class="nav-item">
+
+                                                    <a class="btn btn-primary" href="{{url('register')}}">Register</a>
+                                                </li>
 
                                             @endif
                                         @endauth
                                     </nav>
                                 @endif
-
 
 
                             </ul>
